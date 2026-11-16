@@ -15,7 +15,7 @@
 .ml-color-lab button:disabled { cursor: default; opacity: .35; }
 .mlcl-heading { display: grid; grid-template-columns: .9fr 1.1fr 1.15fr; gap: 26px; align-items: start; margin-bottom: 26px; }
 .mlcl-eyebrow { margin: 0 0 12px; color: #68734e; font-size: 11px; line-height: 1.6; letter-spacing: .09em; text-transform: uppercase; }
-.ml-color-lab .mlcl-heading h4 { margin: 0; font: 400 clamp(29px, 3vw, 36px)/1.12 var(--serif, Georgia, serif); letter-spacing: -.025em; }
+.ml-color-lab .mlcl-heading h3 { margin: 0; font: 400 clamp(29px, 3vw, 36px)/1.12 var(--serif, Georgia, serif); letter-spacing: -.025em; }
 .mlcl-heading > p { margin: 0; color: #555e49; font-size: 14px; line-height: 1.65; }
 .mlcl-workspace-link { display: inline-block; margin-top: 18px; color: #465836; font-size: 14px; text-decoration: underline; text-underline-offset: 4px; }
 .mlcl-workbench { scroll-margin-top: 8px; }
@@ -31,7 +31,7 @@
 .mlcl-ingredient { display: grid; grid-template-columns: 20px minmax(0, 1fr) auto; align-items: center; gap: 10px; min-width: 0; min-height: 57px; padding-block: 6px; border-bottom: 1px solid var(--mlcl-rule); }
 .mlcl-swatch { display: block; width: 20px; height: 32px; border: 1px solid #32372c24; }
 .mlcl-liquid-copy { min-width: 0; }
-.ml-color-lab .mlcl-liquid-copy h5 { margin: 0; font-size: 14px; line-height: 1.4; font-weight: 500; }
+.ml-color-lab .mlcl-liquid-copy h4 { margin: 0; font-size: 14px; line-height: 1.4; font-weight: 500; }
 .mlcl-liquid-copy > span { display: block; margin-top: 3px; color: var(--mlcl-muted); font-size: 12px; line-height: 1.4; }
 .ml-color-lab .mlcl-toggle { display: inline-flex; align-items: center; justify-content: center; gap: 6px; width: 83px; min-height: 40px; padding: 0 8px; border: 1px solid #aeb59c; background: transparent; font-size: 12px; }
 .mlcl-toggle:hover { background: #d1d8ba; }
@@ -39,7 +39,7 @@
 .mlcl-toggle svg { flex-shrink: 0; width: 13px; height: 13px; fill: none; stroke: currentColor; stroke-width: 1.2; }
 .mlcl-comparison { min-width: 0; }
 .mlcl-results-heading { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 6px 16px; margin-bottom: 10px; }
-.ml-color-lab .mlcl-results-heading h5 { margin: 0; font-size: 14px; font-weight: 500; }
+.ml-color-lab .mlcl-results-heading h4 { margin: 0; font-size: 14px; font-weight: 500; }
 .mlcl-results-heading > span { color: var(--mlcl-muted); font-size: 12px; line-height: 1.5; }
 .mlcl-results { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
 .mlcl-result { display: flex; flex-direction: column; align-items: stretch; min-width: 0; margin: 0; padding: 14px 13px 16px; border: 1px solid #c9c3ae; background: #f0e9da; }
@@ -62,13 +62,13 @@
 .mlcl-method > summary { width: fit-content; padding-block: 9px; font-size: 13px; cursor: pointer; }
 .mlcl-method > div { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 23px; padding-top: 16px; }
 .mlcl-method .mlcl-source-values { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 22px; padding-block: 18px 24px; border-bottom: 1px solid var(--mlcl-rule); }
-.ml-color-lab .mlcl-source-values h5 { display: flex; align-items: center; gap: 8px; margin-bottom: 8px; font-size: 14px; font-weight: 500; }
+.ml-color-lab .mlcl-source-values h4 { display: flex; align-items: center; gap: 8px; margin-bottom: 8px; font-size: 14px; font-weight: 500; }
 .mlcl-source-values .mlcl-swatch { width: 14px; height: 20px; }
 .mlcl-liquid-values { display: flex; flex-wrap: wrap; gap: 3px 10px; margin-top: 8px; color: #5b644d; font-size: 12px; line-height: 1.5; }
 .mlcl-liquid-values code { font-family: 'SFMono-Regular', Consolas, monospace; font-size: inherit; overflow-wrap: anywhere; }
 .mlcl-liquid-values > span { white-space: nowrap; }
 .mlcl-method .mlcl-method-models { padding-block: 18px 20px; border-bottom: 1px solid var(--mlcl-rule); }
-.ml-color-lab .mlcl-method-models h5 { min-height: 2.8em; font-size: 14px; line-height: 1.4; font-weight: 500; }
+.ml-color-lab .mlcl-method-models h4 { min-height: 2.8em; font-size: 14px; line-height: 1.4; font-weight: 500; }
 .mlcl-formula { display: block; margin-top: 8px; color: #566149; font-family: 'SFMono-Regular', Consolas, monospace; font-size: 12px; line-height: 1.7; overflow-wrap: anywhere; }
 .mlcl-method p { margin: 0; font-size: 13px; line-height: 1.7; }
 
@@ -98,7 +98,7 @@
   .mlcl-ingredients { column-gap: 12px; }
   .mlcl-ingredient { position: relative; grid-template-columns: 16px minmax(0, 1fr); padding: 12px 0; gap: 9px; }
   .ml-color-lab .mlcl-toggle { grid-column: 1 / -1; width: 100%; }
-  .ml-color-lab .mlcl-liquid-copy h5 { font-size: 13px; }
+  .ml-color-lab .mlcl-liquid-copy h4 { font-size: 13px; }
   .mlcl-results { grid-template-columns: 1fr; gap: 12px; }
   .mlcl-result { display: grid; grid-template-columns: 125px minmax(0, 1fr); align-items: start; column-gap: 16px; padding: 16px; }
   .mlcl-result-top { grid-column: 1 / -1; }
@@ -109,6 +109,6 @@
   .mlcl-result > .mlcl-hue-note { grid-column: 1 / -1; grid-row: auto; }
   .mlcl-recipe { grid-template-columns: 1fr; gap: 6px; }
   .mlcl-method > div, .mlcl-method .mlcl-source-values { grid-template-columns: 1fr; gap: 18px; }
-  .ml-color-lab .mlcl-method-models h5 { min-height: 0; }
+  .ml-color-lab .mlcl-method-models h4 { min-height: 0; }
 }
 @media (prefers-reduced-motion: reduce) { .ml-color-lab button { transition: none; } }

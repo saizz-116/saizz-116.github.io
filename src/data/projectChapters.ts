@@ -15,7 +15,6 @@ export const mixedLivesChapters = [
   { id: 'ml-learning', label: '04 Learning curve' },
   { id: 'ml-narrative', label: '05 Narrative' },
   { id: 'ml-art', label: '06 Art' },
-  { id: 'ml-reflection', label: '07 Reflection' },
 ];
 
 export const dkuCampusChapters = [

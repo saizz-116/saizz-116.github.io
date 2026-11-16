@@ -179,7 +179,7 @@ export default function MixedLivesColorLab() {
       <header className="mlcl-heading">
         <div>
         <p className="mlcl-eyebrow">Disc design / colour comparison</p>
-        <h4 id={`${uid}-heading`}>Triangle colour</h4>
+        <h3 id={`${uid}-heading`}>Triangle colour</h3>
         <a className="mlcl-workspace-link" href={`#${uid}-workspace`}>Try mixing ↓</a>
         </div>
         <p>I use the triangle’s fill as the visual result of mixing, alongside the taste information carried by its vertices. Each ingredient contributes a colour and a tint strength, so a nearly clear mixer leaves a lighter trace than Campari or coffee liqueur.</p>
@@ -206,7 +206,7 @@ export default function MixedLivesColorLab() {
             <div className="mlcl-ingredient" key={liquid.id}>
               <span className="mlcl-swatch" style={{ backgroundColor: cssRgb(liquid.rgb) }} aria-hidden="true" />
               <div className="mlcl-liquid-copy">
-                <h5>{liquid.label}</h5>
+                <h4>{liquid.label}</h4>
                 <span>Tint {liquid.tintStrength.toFixed(2)}</span>
               </div>
               <button type="button" className="mlcl-toggle" onClick={() => toggleLiquid(liquid.id)}
@@ -220,7 +220,7 @@ export default function MixedLivesColorLab() {
       </div>
 
       <div className="mlcl-comparison">
-      <div className="mlcl-results-heading"><h5>Three colour models</h5><span>Taste shape held fixed to compare colour models.</span></div>
+      <div className="mlcl-results-heading"><h4>Three colour models</h4><span>Taste shape held fixed to compare colour models.</span></div>
       <div className="mlcl-results">
         {models.map(model => {
           const rgb = result[model.key];
@@ -249,13 +249,13 @@ export default function MixedLivesColorLab() {
         <summary>Colour calculations and display settings</summary>
         <div className="mlcl-source-values">
           {liquids.map(liquid => <section key={liquid.id}>
-            <h5><span className="mlcl-swatch" style={{ backgroundColor: cssRgb(liquid.rgb) }} aria-hidden="true" />{liquid.label}</h5>
+            <h4><span className="mlcl-swatch" style={{ backgroundColor: cssRgb(liquid.rgb) }} aria-hidden="true" />{liquid.label}</h4>
             <p>{liquidNotes[liquid.id]}</p>
             <div className="mlcl-liquid-values"><code>sRGB ({liquid.rgb.map(channel => channel.toFixed(2)).join(', ')})</code><span>Tint {liquid.tintStrength.toFixed(2)}</span></div>
           </section>)}
         </div>
         <div className="mlcl-method-models">
-          {models.map(model => <section key={model.key}><h5>{model.title}</h5><code className="mlcl-formula">{model.formula}</code></section>)}
+          {models.map(model => <section key={model.key}><h4>{model.title}</h4><code className="mlcl-formula">{model.formula}</code></section>)}
         </div>
         <div>
           <p>Colors begin as the game’s sRGB values. For each channel c, linear light is c / 12.92 when c ≤ 0.04045; otherwise it is ((c + 0.055) / 1.055)<sup>2.4</sup>. After averaging, the inverse transfer returns the result to sRGB.</p>
