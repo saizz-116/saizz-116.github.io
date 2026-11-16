@@ -43,10 +43,10 @@ export default function MixedLivesPage({ project }: { project: Project }) {
       <div className="ml-container">
         <header className="ml-introduction">
           <div className="ml-hero-copy">
-            <p className="ml-kicker">Narrative cocktail game / Unity</p>
+            <p className="ml-kicker">Personal project / Unity</p>
             <h1>{project.title}</h1>
             <div className="ml-introduction-copy">
-              <p>A hand-drawn narrative cocktail game set across seven nights at a bar. Read each guest’s request, combine spirits and ingredients, and follow visual feedback for taste, aroma, and texture as you mix and serve their drink.</p>
+              <p>I wrote the story, designed the mechanics, and built this hand-drawn cocktail game. Over seven nights, you use a live flavour disc to match guests’ drink requests. Mismatched drinks can drive regulars away, changing later scenes and which of three endings you reach.</p>
               <VideoPlayButton label="Watch gameplay demo" duration={durationLabel} onClick={playFilm} />
             </div>
           </div>
