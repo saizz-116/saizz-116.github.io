@@ -77,7 +77,7 @@ async function restartManagedPreview() {
 
 async function start() {
   if (!existsSync(vite) || !existsSync(typescript)) {
-    throw new Error('Dependencies are missing. Install them using the instructions in README.md, then run this launcher again.');
+    throw new Error('Dependencies are missing. Install them using the instructions in docs/maintenance.md, then run this launcher again.');
   }
 
   console.log('Building the latest portfolio files...');
