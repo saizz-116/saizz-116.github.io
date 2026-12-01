@@ -1,7 +1,19 @@
 import { useEffect, useRef, useState } from 'react';
 import './drawings.css';
 
-const drawings = [
+interface Drawing {
+  title: string;
+  year: number;
+  description: string;
+  src: string;
+  fullSrc?: string;
+  width: number;
+  height: number;
+  alt: string;
+  sticker?: { src: string; width: number; height: number; alt: string };
+}
+
+const drawings: Drawing[] = [
   {
     title: 'Kuchipatchi',
     year: 2026,
@@ -28,6 +40,22 @@ const drawings = [
     width: 2480,
     height: 3508,
     alt: 'Hamster sketches, including one sleeping in a hand and a smaller one wearing a pink bow.',
+  },
+  {
+    title: 'Judo Club Poster',
+    year: 2025,
+    description: 'A poster I designed for DKU Judo Club during my term as club president, featuring stickers I illustrated.',
+    src: '/media/drawings/judo-poster.webp',
+    fullSrc: '/media/drawings/judo-poster-full.webp',
+    width: 1668,
+    height: 2388,
+    alt: 'Recruitment poster for Duke Kunshan University’s Judo Club, combining club photographs, a corkboard layout, and an illustrated animal sticker.',
+    sticker: {
+      src: '/media/drawings/judo-sticker.webp',
+      width: 1157,
+      height: 967,
+      alt: 'An illustrated hedgehog and bear practising judo in white uniforms.',
+    },
   },
   {
     title: 'Shaolin Temple',
@@ -84,7 +112,7 @@ export default function DrawingsPage() {
         {drawings.map((drawing, index) => (
           <figure className="drawings-gallery__work" key={drawing.src}>
             <button
-              className="drawings-gallery__item"
+              className={`drawings-gallery__item${drawing.width > drawing.height ? ' drawings-gallery__item--landscape' : ''}`}
               type="button"
               aria-label={`View ${drawing.title}`}
               aria-haspopup="dialog"
@@ -109,7 +137,7 @@ export default function DrawingsPage() {
 
       <dialog
         ref={dialogRef}
-        className="drawings-lightbox"
+        className={`drawings-lightbox${selectedDrawing?.sticker ? ' drawings-lightbox--poster' : ''}`}
         aria-label={selectedDrawing ? `${selectedDrawing.title}, enlarged drawing` : 'Enlarged drawing'}
         onCancel={(event) => {
           event.preventDefault();
@@ -127,10 +155,17 @@ export default function DrawingsPage() {
         >
           Close <span aria-hidden="true">×</span>
         </button>
-        {selectedDrawing && (
+        {selectedDrawing?.sticker ? (
+          <div className="drawings-poster-stage">
+            <img className="drawings-poster-main" src={selectedDrawing.fullSrc ?? selectedDrawing.src}
+              alt={selectedDrawing.alt} width={selectedDrawing.width} height={selectedDrawing.height} />
+            <img className="drawings-poster-sticker" src={selectedDrawing.sticker.src}
+              alt={selectedDrawing.sticker.alt} width={selectedDrawing.sticker.width} height={selectedDrawing.sticker.height} />
+          </div>
+        ) : selectedDrawing && (
           <div className="drawings-lightbox__artwork">
             <img
-              src={selectedDrawing.src}
+              src={selectedDrawing.fullSrc ?? selectedDrawing.src}
               alt={selectedDrawing.alt}
               width={selectedDrawing.width}
               height={selectedDrawing.height}

@@ -196,6 +196,13 @@ html:has(.ml-page) { scroll-behavior: auto; }
 .ml-day-orders h5 span { font-size: 13px; color: #b6bf9f; }
 .ml-day-orders p { font-size: 14px; line-height: 1.6; color: var(--ml-muted); margin-top: 6px; }
 .ml-art-process { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 28px 24px; list-style: none; margin: 0; padding: 0; }
+.ml-art-collection { display: grid; grid-template-columns: 1fr 1.3fr; align-items: center; gap: 30px; padding: 28px; margin-bottom: 40px; border: 1px solid var(--ml-rule); }
+.ml-art-collection h3 { font-family: var(--serif); font-size: 29px; line-height: 1.2; letter-spacing: -.025em; }
+.ml-art-collection p { margin-top: 12px; color: var(--ml-muted); font-size: 15px; line-height: 1.65; }
+.ml-art-collection span { display: inline-block; margin-top: 18px; color: var(--ml-accent); font-size: 13px; border-bottom: 1px solid currentColor; padding-bottom: 4px; }
+.ml-art-collection img { width: 100%; height: auto; padding: 12px; background: #fff; }
+.ml-art-collection:hover span { color: var(--ml-ink); }
+@media (max-width: 760px) { .ml-art-collection { grid-template-columns: 1fr; gap: 24px; padding: 22px; } }
 .ml-art-process > li { min-width: 0; padding-top: 14px; border-top: 1px solid var(--ml-rule); }
 .ml-art-step-heading { display: flex; align-items: baseline; gap: 12px; min-height: 38px; }
 .ml-art-step-heading > span { color: var(--ml-accent); font-size: 12px; font-variant-numeric: tabular-nums; }

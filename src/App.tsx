@@ -10,6 +10,7 @@ import PCGProjectOverview from './components/PCGProjectOverview';
 import ProjectLayoutLayer from './editor/ProjectLayoutLayer';
 import MixedLivesPage from './components/MixedLivesPage';
 import DrawingsPage from './components/DrawingsPage';
+import MixedLivesArtPage from './components/MixedLivesArtPage';
 import { useDesktopLayout } from './editor/useDesktopLayout';
 import ProjectHeader from './components/ProjectHeader';
 import { useNavigationGeometry } from './components/useNavigationGeometry';
@@ -205,7 +206,8 @@ export default function App() {
   const pathname = routePathname.replace(/\/+$/, '') || '/';
   const isProject = pathname.startsWith('/work/');
   const isDrawings = pathname === '/drawings';
-  const currentProject = isProject ? getProject(pathname.split('/')[2]) : undefined;
+  const isMixedLivesArt = pathname === '/work/mixed-lives/art';
+  const currentProject = isProject && !isMixedLivesArt ? getProject(pathname.split('/')[2]) : undefined;
   if (pathname === '/edit') return <LayoutEditor />;
   return (
     <div className={`site-shell${pathname === '/' ? ' site-shell--home' : ''}${pathname === '/cv' ? ' site-shell--cv' : ''}${isDrawings ? ' site-shell--drawings' : ''}${isProject ? ' site-shell--project' : ''}${pathname === '/work/pcg-project' ? ' site-shell--pcg' : ''}${pathname === '/work/emotional-vacuum' ? ' site-shell--ev' : ''}${pathname === '/work/dku-campus-tour' ? ' site-shell--dku' : ''}${pathname === '/work/mixed-lives' ? ' site-shell--ml' : ''}`}>
@@ -213,10 +215,12 @@ export default function App() {
       <RouteEffects />{!isProject && !isDrawings && <Header />}
       {currentProject && <ProjectHeader key={`project-header:${currentProject.slug}`} project={currentProject} />}
       {isDrawings && <ProjectHeader key="drawings-header" title="My Sketch Book" />}
+      {isMixedLivesArt && <ProjectHeader key="mixed-lives-art-header" title="Mixed Lives: 2D Art" />}
       <Routes>
         <Route path="/" element={<Home />} />
         <Route path="/cv" element={<CV />} />
         <Route path="/drawings" element={<><PageMeta title="My Sketch Book" description="A selection of digital drawings by Xueyao Jiang." /><DrawingsPage /></>} />
+        <Route path="/work/mixed-lives/art" element={<><PageMeta title="Mixed Lives: Hand-drawn 2D Art" description="Characters and cocktail ingredients painted in Procreate by Xueyao Jiang for the original game Mixed Lives." /><MixedLivesArtPage /></>} />
         <Route path="/work/:slug" element={<ProjectPage />} />
         <Route path="/about" element={<Navigate replace to="/cv" />} />
         <Route path="/resume" element={<Navigate replace to="/cv" />} />
