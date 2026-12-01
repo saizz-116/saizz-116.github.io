@@ -71,6 +71,7 @@ Keep these rules when editing:
 | --- | --- |
 | `/` | Four-project homepage |
 | `/cv` | Combined profile and curated web CV |
+| `/drawings` | Personal drawing gallery, reached through the sketchbook in the homepage corner |
 | `/edit` | Local graphical homepage layout editor |
 | `/work/mixed-lives` | Mixed Lives: design case study, gameplay demo, colour experiment, recipe graph, and seven-night narrative structure |
 | `/work/pcg-project` | Gaudí-Inspired Procedural House |
@@ -82,6 +83,8 @@ The house project's existing `pcg-project` slug is retained so its URL stays sta
 ## Edit content and covers
 
 `src/data/portfolio.ts` is the central content file. `profile` contains the name, email, introduction, education, experience, grouped skills, and curated project entries used by the web CV. `projects` contains the four project titles, summaries, media labels, years, and covers. `src/types.ts` defines the content shapes. Move project records within the `projects` array to change their order, keeping the existing slugs. CV project entries refer to those same slugs.
+
+The separate **My Drawings** entry sits in the homepage's lower-left margin on desktop and below the projects on mobile, and opens the **My Sketch Book** gallery. It uses the supplied transparent sketchbook cover from `material/My drawings/Cover.png`. WebP delivery copies live under `public/media/drawings/`; the five full-sheet works, titles, years and captions are listed in `src/components/DrawingsPage.tsx` and open in a keyboard-accessible image dialog. The gallery uses the same fixed Portfolio/CV header as project pages. This entry is independent of the four-project layout editor.
 
 Homepage covers use smaller WebP delivery copies under `public/media/optimized/`, with content hashes in their filenames. `src/data/cover-images.json` supplies 480/800/1200px variants through `srcset`; the handwritten title has 160/320/640px variants and preserves transparency. Browsers choose a size for the screen width and pixel density. Both desktop and mobile use these copies. Keep the supplied originals intact; after changing them, run `python scripts/prepare-cover-images.py` (requires Pillow), then build and check the result visually. The first cover has high loading priority; below-fold mobile cards load lazily.
 

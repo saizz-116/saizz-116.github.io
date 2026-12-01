@@ -110,6 +110,26 @@ a.layout-piece--cv:hover { background: #e6e5dc; }
 .contact-link { display: flex; align-items: center; justify-content: space-between; gap: 34px; border-bottom: 1px solid #aaa99b; padding-block: 5px 11px; font-size: 13px; }
 .contact-link:hover .arrow { transform: translate(2px,-2px); }
 
+/* A small sketchbook in the homepage margin, separate from the project wall. */
+.home-page { position: relative; }
+.home-drawings { display: flex; align-items: center; gap: 14px; width: fit-content; }
+.home-drawings-cover { position: relative; display: block; flex-shrink: 0; width: 88px; height: 112px; overflow: hidden; }
+.home-drawings-cover img { position: absolute; width: 264px; max-width: none; height: auto; left: -65px; top: -52px; transition: transform .25s ease; transform-origin: 44% 29%; }
+.home-drawings-label { display: flex; align-items: center; gap: 16px; font-family: var(--serif); font-size: 18px; white-space: nowrap; }
+.home-drawings-label .arrow { width: 14px; height: 14px; }
+.home-drawings:hover .home-drawings-cover img { transform: rotate(-4deg); }
+.home-drawings:hover .home-drawings-label { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 4px; }
+.home-drawings:hover .arrow { transform: translate(2px,-2px); }
+@media (min-width: 1101px) {
+  .home-drawings { position: absolute; left: calc((100% - var(--content-width)) / 2); bottom: 30px; }
+}
+@media (max-width: 1100px) {
+  .home-drawings { margin: 35px auto 10px; width: min(850px, 100%); gap: 18px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .home-drawings-cover img, .home-drawings-label .arrow { transition: none; }
+}
+
 /* A curated public CV, with no download of the private source PDF. */
 .cv-page { width: var(--content-width); margin-inline: auto; padding-block: 25px 32px; display: grid; grid-template-columns: .94fr 1.06fr; gap: clamp(55px,7vw,110px); }
 .site-shell.site-shell--cv { padding-inline: 0; }

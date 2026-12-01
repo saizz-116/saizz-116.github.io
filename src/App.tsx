@@ -9,6 +9,7 @@ import DKUCampusExplorerPage from './components/DKUCampusExplorerPage';
 import PCGProjectOverview from './components/PCGProjectOverview';
 import ProjectLayoutLayer from './editor/ProjectLayoutLayer';
 import MixedLivesPage from './components/MixedLivesPage';
+import DrawingsPage from './components/DrawingsPage';
 import { useDesktopLayout } from './editor/useDesktopLayout';
 import ProjectHeader from './components/ProjectHeader';
 import { useNavigationGeometry } from './components/useNavigationGeometry';
@@ -88,6 +89,10 @@ function Home() {
       <PageMeta description={`${profile.name}. Games, procedural art, and interactive experiences.`} />
       <main className="home-page" id="main" tabIndex={-1}>
         <HomeGallery />
+        <Link className="home-drawings" to="/drawings">
+          <span className="home-drawings-cover" aria-hidden="true"><img src="/media/drawings/cover.webp" alt="" width="834" height="1194" /></span>
+          <span className="home-drawings-label">My Drawings<Arrow /></span>
+        </Link>
       </main>
       <footer className="home-footer">
         <a href={`mailto:${profile.email}`} className="contact-link">{profile.email}<Arrow /></a>
@@ -199,16 +204,19 @@ export default function App() {
   const { pathname: routePathname } = useLocation();
   const pathname = routePathname.replace(/\/+$/, '') || '/';
   const isProject = pathname.startsWith('/work/');
+  const isDrawings = pathname === '/drawings';
   const currentProject = isProject ? getProject(pathname.split('/')[2]) : undefined;
   if (pathname === '/edit') return <LayoutEditor />;
   return (
-    <div className={`site-shell${pathname === '/' ? ' site-shell--home' : ''}${pathname === '/cv' ? ' site-shell--cv' : ''}${isProject ? ' site-shell--project' : ''}${pathname === '/work/pcg-project' ? ' site-shell--pcg' : ''}${pathname === '/work/emotional-vacuum' ? ' site-shell--ev' : ''}${pathname === '/work/dku-campus-tour' ? ' site-shell--dku' : ''}${pathname === '/work/mixed-lives' ? ' site-shell--ml' : ''}`}>
+    <div className={`site-shell${pathname === '/' ? ' site-shell--home' : ''}${pathname === '/cv' ? ' site-shell--cv' : ''}${isDrawings ? ' site-shell--drawings' : ''}${isProject ? ' site-shell--project' : ''}${pathname === '/work/pcg-project' ? ' site-shell--pcg' : ''}${pathname === '/work/emotional-vacuum' ? ' site-shell--ev' : ''}${pathname === '/work/dku-campus-tour' ? ' site-shell--dku' : ''}${pathname === '/work/mixed-lives' ? ' site-shell--ml' : ''}`}>
       <a className="skip-link" href="#main">Skip to content</a>
-      <RouteEffects />{!isProject && <Header />}
+      <RouteEffects />{!isProject && !isDrawings && <Header />}
       {currentProject && <ProjectHeader key={`project-header:${currentProject.slug}`} project={currentProject} />}
+      {isDrawings && <ProjectHeader key="drawings-header" title="My Sketch Book" />}
       <Routes>
         <Route path="/" element={<Home />} />
         <Route path="/cv" element={<CV />} />
+        <Route path="/drawings" element={<><PageMeta title="My Sketch Book" description="A selection of digital drawings by Xueyao Jiang." /><DrawingsPage /></>} />
         <Route path="/work/:slug" element={<ProjectPage />} />
         <Route path="/about" element={<Navigate replace to="/cv" />} />
         <Route path="/resume" element={<Navigate replace to="/cv" />} />

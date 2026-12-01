@@ -9,11 +9,15 @@ function NavArrow({ back = false }: { back?: boolean }) {
   return <svg className={back ? 'project-header-arrow project-header-arrow--back' : 'project-header-arrow'} viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13" stroke="currentColor" strokeWidth="1.35" /></svg>;
 }
 
-export default function ProjectHeader({ project }: { project: Project }) {
+type ProjectHeaderProps = { project: Project; title?: never } | { project?: never; title: string };
+
+export default function ProjectHeader({ project, title }: ProjectHeaderProps) {
   const { geometry, buttonStyle, viewport } = useNavigationGeometry();
   const [showChapters, setShowChapters] = useState(false);
-  const chapters = project.slug === 'emotional-vacuum' ? emotionalVacuumChapters : project.slug === 'mixed-lives' ? mixedLivesChapters : project.slug === 'dku-campus-tour' ? dkuCampusChapters : [];
-  const usesScrollActive = project.slug === 'mixed-lives' || project.slug === 'dku-campus-tour';
+  const slug = project?.slug;
+  const pageTitle = project ? project.title : title;
+  const chapters = slug === 'emotional-vacuum' ? emotionalVacuumChapters : slug === 'mixed-lives' ? mixedLivesChapters : slug === 'dku-campus-tour' ? dkuCampusChapters : [];
+  const usesScrollActive = slug === 'mixed-lives' || slug === 'dku-campus-tour';
   const [active, setActive] = useState(chapters[0]?.id ?? '');
   const { headerHeight } = geometry;
 
@@ -27,7 +31,7 @@ export default function ProjectHeader({ project }: { project: Project }) {
   useEffect(() => {
     const marker = document.getElementById('project-chapters');
     if (!chapters.length || !marker) return;
-    const chapterThreshold = headerHeight + (project.slug === 'dku-campus-tour' ? 48 : usesScrollActive ? 16 : 0);
+    const chapterThreshold = headerHeight + (slug === 'dku-campus-tour' ? 48 : usesScrollActive ? 16 : 0);
     const observer = new IntersectionObserver(([entry]) => {
       setShowChapters(entry.boundingClientRect.bottom <= chapterThreshold + 1);
     }, { rootMargin: `-${chapterThreshold}px 0px 0px 0px`, threshold: 0 });
@@ -43,9 +47,9 @@ export default function ProjectHeader({ project }: { project: Project }) {
       let current = chapters[0].id;
       for (const chapter of chapters) {
         const section = document.getElementById(chapter.id);
-        if (section && section.getBoundingClientRect().top <= (project.slug === 'dku-campus-tour' ? chapterThreshold + 8 : headerHeight + 24)) current = chapter.id;
+        if (section && section.getBoundingClientRect().top <= (slug === 'dku-campus-tour' ? chapterThreshold + 8 : headerHeight + 24)) current = chapter.id;
       }
-      if (project.slug === 'dku-campus-tour' && window.scrollY > 0 && window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 2) current = chapters[chapters.length - 1].id;
+      if (slug === 'dku-campus-tour' && window.scrollY > 0 && window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 2) current = chapters[chapters.length - 1].id;
       setActive(current);
     };
     const queueChapterUpdate = () => {
@@ -60,7 +64,7 @@ export default function ProjectHeader({ project }: { project: Project }) {
       window.removeEventListener('scroll', queueChapterUpdate);
       if (frame) cancelAnimationFrame(frame);
     };
-  }, [project.slug, headerHeight, viewport.height, chapters, usesScrollActive]);
+  }, [slug, headerHeight, viewport.height, chapters, usesScrollActive]);
 
   const centerGap = viewport.viewportWidth <= 380 ? 0 : viewport.viewportWidth <= 1100 ? 10 : 26 * geometry.scale;
   const backLeft = geometry.left;
@@ -72,12 +76,12 @@ export default function ProjectHeader({ project }: { project: Project }) {
 
   return <>
     <header className="project-header" style={{ height: headerHeight }}>
-      <nav aria-label="Project navigation">
+      <nav aria-label={project ? 'Project navigation' : 'Page navigation'}>
         <Link className="project-header-button" to="/" aria-label="Back to portfolio" style={{ ...buttonStyle, left: backLeft }}><span>Portfolio</span><NavArrow back /></Link>
         <div className="project-header-center" style={centerStyle}>
           <div className="project-header-heading" hidden={showChapters}>
-            <a className="project-header-title" href="#main" title={project.title}>{project.title}</a>
-            <span className="project-header-meta">{project.medium}{project.year && ` / ${project.year}`}</span>
+            <a className="project-header-title" href="#main" title={pageTitle}>{pageTitle}</a>
+            {project && <span className="project-header-meta">{project.medium}{project.year && ` / ${project.year}`}</span>}
           </div>
           {chapters.length > 0 && <div className="project-header-contents" hidden={!showChapters}>
             <nav className="project-header-chapters" aria-label="Fixed project chapters">
