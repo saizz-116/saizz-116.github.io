@@ -1,0 +1,4 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1742" height="1427" viewBox="0 0 1742 1427">
+  <!-- Exclude isolated canvas-side marks while preserving the full painted silhouette. -->
+  <path fill="white" d="M185 0H1345V1427H185Z"/>
+</svg>

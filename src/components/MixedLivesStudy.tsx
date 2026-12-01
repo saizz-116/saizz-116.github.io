@@ -2,6 +2,8 @@ import { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { mixedLivesChapters } from '../data/projectChapters';
 import { mlCharacters, mlDays, mlFlavorModel, mlIngredients, mlStages } from '../data/mixedLivesSystem';
+import { selectedArtCharacters } from '../data/mixedLivesArtSelection';
+import MixedLivesCharacterPortrait from './MixedLivesCharacterPortrait';
 import MixedLivesRecipeGraph from './MixedLivesRecipeGraph';
 import MixedLivesColorLab from './MixedLivesColorLab';
 import './mixed-lives-study.css';
@@ -285,8 +287,8 @@ export default function MixedLivesStudy() {
     <section className="ml-study-section" id="ml-art" aria-labelledby="ml-06-heading">
       <Heading number="06" title="Art"><p>These studies trace my exploration of the game’s screens: from a spatial counter with ingredient cards to a flatter layout organised around reading an order, choosing ingredients, and seeing the result. I developed the screen structure, counter, and flavour disc together, looking for ways to guide attention within the hand-drawn bar.</p></Heading>
       <Link className="ml-art-collection" to="/work/mixed-lives/art">
-        <div><h3>Hand-drawn 2D artwork</h3><p>Characters and cocktail ingredients painted in Procreate for Mixed Lives.</p><span>View the collection ↗</span></div>
-        <img src={`${root}cast-lineup.webp`} width="2240" height="432" alt="The seven illustrated characters from Mixed Lives" loading="lazy" decoding="async" />
+        <div><h3>Selected 2D artwork</h3><p>Selected characters and cocktail ingredients painted in Procreate for Mixed Lives.</p><span className="ml-art-collection-cta">View the collection ↗</span></div>
+        <div className="ml-art-collection-preview" aria-hidden="true">{selectedArtCharacters.map(character => <MixedLivesCharacterPortrait key={character.id} character={character} decorative />)}</div>
       </Link>
       <div className="ml-subheading"><h3>Interface design process</h3><p>Early counter sketches, screen planning, and the painted layout.</p></div>
       <ol className="ml-art-process">{artProcess.map((step, index) => <li key={step.file}>
