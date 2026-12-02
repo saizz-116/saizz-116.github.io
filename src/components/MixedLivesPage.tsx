@@ -48,7 +48,10 @@ export default function MixedLivesPage({ project }: { project: Project }) {
             <div className="ml-introduction-copy">
               <p>I wrote the story, designed the mechanics, and built this hand-drawn cocktail game. Over seven nights, you use a live flavour disc to match guests’ drink requests. Mismatched drinks can drive regulars away, changing later scenes and which of three endings you reach.</p>
               <VideoPlayButton label="Watch gameplay demo" duration={durationLabel} onClick={playFilm} />
-              <Link className="ml-hero-art-link" to="/work/mixed-lives/art">View selected 2D artwork ↗</Link>
+              <div className="ml-hero-links">
+                <a className="ml-hero-play-link" href="https://saizz.itch.io/mixed-lives" target="_blank" rel="noopener noreferrer" aria-label="Play Mixed Lives on itch.io (opens in a new tab)">Play on itch.io</a>
+                <Link className="ml-hero-art-link" to="/work/mixed-lives/art">View selected 2D artwork ↗</Link>
+              </div>
             </div>
           </div>
           <figure className="ml-cover">

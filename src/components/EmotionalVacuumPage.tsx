@@ -98,6 +98,7 @@ export default function EmotionalVacuumPage() {
           <h1 id="ev-title">Emotional Vacuum</h1>
           <p className="ev-hero-description">An exploration of emotional suppression through collection, containment, and release.</p>
           <VideoPlayButton label="Watch the experience" duration="4:41" onClick={() => playFrom(0)} />
+          <a className="ev-hero-play-link" href="https://saizz.itch.io/emotional-vacuum" target="_blank" rel="noopener noreferrer" aria-label="Play Emotional Vacuum on itch.io (opens in a new tab)">Play on itch.io</a>
         </div>
         <Photo file="hero.webp" alt="A player wearing a transparent backpack of emotional creatures and aiming a physical vacuum toward the game screen" priority className="ev-hero-image" onOpen={setSelectedImage} />
         <div className="ev-hero-index"><span>Body ↔ Screen</span><span>A familiar tool. A different kind of burden.</span></div>
